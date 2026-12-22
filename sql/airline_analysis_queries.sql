@@ -3,6 +3,15 @@
 -- Table: airline_flights
 -- Dataset: January 2025
 -- Purpose: SQL-based business analysis
+
+-- Q1: Overall Flight Operations Summary
+
+SELECT
+    COUNT(*) AS total_flights,
+    SUM(CASE WHEN Cancelled = 0 AND Diverted = 0 THEN 1 ELSE 0 END) AS completed_flights,
+    SUM(CASE WHEN Cancelled = 1 THEN 1 ELSE 0 END) AS cancelled_flights,
+    SUM(CASE WHEN Diverted = 1 THEN 1 ELSE 0 END) AS diverted_flights
+FROM airline_flights;
 -- Q2: Flight volume and average arrival delay by day
 
 SELECT
